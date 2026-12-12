@@ -1,0 +1,178 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    /* min-height (e não height) deixa a página rolar em telas baixas */
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    color: #1a202c;
+    background: #e8eef5;
+}
+
+.cartao {
+    /* até 26rem de largura, mas nunca mais larga que a tela do celular */
+    width: min(100%, 26rem);
+    padding: 1.5rem;
+    border-radius: 10px;
+    background: #ffffff;
+    box-shadow: 0 4px 16px rgb(0 0 0 / 8%);
+}
+
+h1 {
+    margin-top: 0;
+    font-size: 1.6rem;
+    text-align: center;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    margin-bottom: 0.35rem;
+    font-weight: 600;
+}
+
+input {
+    padding: 0.6rem 0.75rem;
+    font: inherit;
+    border: 1px solid #a0aec0;
+    border-radius: 6px;
+}
+
+input[aria-invalid="true"] {
+    border-color: #c53030;
+}
+
+input:focus-visible,
+button:focus-visible {
+    outline: 3px solid #90cdf4;
+    outline-offset: 2px;
+}
+
+.erro {
+    /* reserva o espaço da mensagem para a tela não "pular" */
+    min-height: 1.25rem;
+    margin: 0.3rem 0 0.8rem;
+    font-size: 0.875rem;
+    color: #c53030;
+}
+
+button {
+    height: 50px;
+    margin-top: 0.25rem;
+    font-size: 15px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #ffffff;
+    background: #2b6cb0;
+    border: 0;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #2c5282;
+}
+
+.resultado {
+    margin-top: 1.25rem;
+    padding: 1rem;
+    text-align: center;
+    border-left: 6px solid;
+    border-radius: 8px;
+}
+
+.resultado p {
+    margin: 0;
+}
+
+.resultado__valor strong {
+    display: block;
+    font-size: 2rem;
+}
+
+.resultado__situacao {
+    margin: 0.25rem 0 0.5rem;
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.resultado__dica {
+    font-size: 0.9rem;
+    color: #4a5568;
+}
+
+.resultado[data-nivel="normal"] {
+    background: #f0fff4;
+    border-color: #2f855a;
+}
+
+.resultado[data-nivel="normal"] .resultado__situacao {
+    color: #22543d;
+}
+
+.resultado[data-nivel="atencao"] {
+    background: #fffaf0;
+    border-color: #c05621;
+}
+
+.resultado[data-nivel="atencao"] .resultado__situacao {
+    color: #7b341e;
+}
+
+.resultado[data-nivel="risco"] {
+    background: #fff5f5;
+    border-color: #c53030;
+}
+
+.resultado[data-nivel="risco"] .resultado__situacao {
+    color: #822727;
+}
+
+.faixas {
+    width: 100%;
+    margin-top: 1.25rem;
+    font-size: 0.9rem;
+    border-collapse: collapse;
+}
+
+.faixas caption {
+    margin-bottom: 0.4rem;
+    font-weight: 700;
+    text-align: left;
+}
+
+.faixas th,
+.faixas td {
+    padding: 0.4rem 0.5rem;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+/* as faixas de IMC não quebram no meio do número em telas estreitas */
+.faixas td:first-child {
+    white-space: nowrap;
+}
+
+/* a faixa do resultado fica destacada na tabela */
+.faixas tr[aria-current="true"] {
+    font-weight: 700;
+    background: #ebf8ff;
+}
+
+.aviso {
+    margin: 1rem 0 0;
+    font-size: 0.8rem;
+    color: #4a5568;
+    text-align: center;
+}
