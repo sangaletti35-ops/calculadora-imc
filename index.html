@@ -1,116 +1,50 @@
 <!DOCTYPE html>
-<html>
+<html lang="pt-BR">
 <head>
-    <title>Calculadora IMC</title>
-    <style>
-        body {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            height: 100vh;
-            font-family: Arial;
-            background: #e8eef5;
-        }
-	
-	div {
-		display: flex;
-		flex-direction: column;
-		width: 400px;
-		border: 1px solid #fafafa;
-		padding: 15px 25px;
-		border-radius: 10px;
-		background: #ffffff;
-	}
-
-	h1 {
-		text-align: center;
-	}
-	
-	input {
-		height: 25px;
-		margin-bottom: 25px;
-		padding: 0 5px;
-	}
-
-	button {
-		height: 50px;
-		font-size: 15px;
-		text-transform: uppercase;
-		font-weight: 700;
-		margin: 15px 0;
-		border-radius: 10px;
-		background: #2b6cb0;
-		color: #fff;
-		cursor: pointer;
-	}
-
-    </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Calcule o seu Índice de Massa Corporal (IMC) e veja a classificação.">
+    <title>Calculadora de IMC</title>
+    <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
-    <div>
+    <main class="cartao">
         <h1>Calculadora de IMC</h1>
 
-        <label for="altura">Digite sua altura:</label>
-        <input type="number" id="altura">
+        <!-- novalidate: quem confere os campos é o imc.js, com mensagens em português -->
+        <form id="formulario" novalidate>
+            <label for="altura">Altura (m)</label>
+            <input type="text" id="altura" name="altura" inputmode="decimal"
+                   placeholder="ex.: 1,75" autocomplete="off" aria-describedby="erro-altura">
+            <p class="erro" id="erro-altura"></p>
 
-        <label for="peso">Digite seu peso:</label>
-        <input type="number" id="peso">
+            <label for="peso">Peso (kg)</label>
+            <input type="text" id="peso" name="peso" inputmode="decimal"
+                   placeholder="ex.: 70,5" autocomplete="off" aria-describedby="erro-peso">
+            <p class="erro" id="erro-peso"></p>
 
-        <button id="calcular">Calcular</button>
-    </div>
-	<script>
-		var calcular= document.getElementById("calcular");
+            <button type="submit">Calcular</button>
+        </form>
 
-		calcular.addEventListener("click", ()  => {
-			
-			//algoritmo: obter altura
-			var altura = +document.getElementById("altura").value;
-			
-			//obter peso=document.getElement{
-			var peso=+document.getElementById("peso").value;
+        <!-- aria-live: leitores de tela anunciam o resultado assim que ele aparece -->
+        <div id="resultado" aria-live="polite"></div>
 
-			//calcular imc
-			var imc = peso/(altura*altura);
+        <table class="faixas">
+            <caption>Classificação</caption>
+            <thead>
+                <tr>
+                    <th scope="col">IMC</th>
+                    <th scope="col">Situação</th>
+                </tr>
+            </thead>
+            <!-- preenchida pelo app.js com as mesmas faixas usadas no cálculo -->
+            <tbody id="faixas"></tbody>
+        </table>
 
-			//situação variavel 
-			var situacao = "";
+        <p class="aviso">O IMC é uma referência para adultos e não substitui a avaliação de um profissional de saúde.</p>
+    </main>
 
-
-			//abaixo de 17: muito abaixo do peso;
-			if(imc<17)
-				situacao="Muito abaixo do peso";
-
-			// entre 17 e 18,49: situação abaixo do peso
-			else if(imc >= 17 && imc <=18.49)
-				situacao="Abaixo do peso";
-
-			//entre 18,50 e 24,99: peso normal
-			else if(imc >= 18.5 && imc <= 24.99)
-				situacao="Peso Normal";
-
-			// entre 25 e 29,99: acima do peso
-			else if(imc >= 25 && imc <= 29.99)
-				situacao="Acima do Peso";
-
-			//entre 30 e 34,99: obesidade
-			else if(imc>=30 && imc<=34.99)
-				situacao="Obesidade I";
-
-			//entre 35 e 39,99: obesidade II
-			else if (imc>=35 && imc <=39.99)
-				situacao="Obesidade II (severa)";
-
-			//acima de 40:
-			else if (imc >40)
-				situacao="Obesidade III (mórbida)";
-
-			//exibir a situação
-			alert(situacao); 
-
-
-		});
-
-
-	</script>
+    <script src="imc.js"></script>
+    <script src="app.js"></script>
 </body>
 </html>
