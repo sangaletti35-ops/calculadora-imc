@@ -39,4 +39,14 @@ Durante o teste, o navegador exibiu parte do HTML como texto. A causa foi o espa
 
 [Ver código desta etapa · 26106fe](https://github.com/sangaletti35-ops/calculadora-imc/tree/26106fe4116f5d32335b43e0bd3334b30b53a32e/src)
 
+## 04 · Estilização do corpo da página com CSS
+
+No [CSS](../src/css/styles.css), defini o fundo azul-escuro (`#090e22`) e apliquei `display: flex` ao `body`. Com `min-height: 100vh`, o corpo ocupa pelo menos a altura da janela. Assim, `justify-content: center` centraliza a calculadora na horizontal e `align-items: center` na vertical.
+
+No primeiro teste, o texto ficou quase invisível. O navegador ignorou `color: write` porque `write` não é uma cor válida em CSS. Ao corrigir para `color: white`, o texto ficou branco e ganhou contraste com o fundo.
+
+| Antes da correção | Após a correção |
+| --- | --- |
+| ![Texto escuro sobre fundo azul-escuro](imagens/04-antes.png) | ![Calculadora centralizada com texto branco sobre fundo azul-escuro](imagens/04-estilizacao.png) |
+
 [Voltar ao projeto](../README.md)
