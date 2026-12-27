@@ -11,6 +11,10 @@ Criei a página HTML e conectei os arquivos de estilo e de script. Antes de mont
 
 O atributo `defer` permite baixar o script enquanto o navegador lê o HTML e executá-lo depois que a página foi analisada.
 
+![Título teste em vermelho sobre fundo branco](imagens/01-estrutura-inicial.png)
+
+[Ver código desta etapa · fb04350](https://github.com/sangaletti35-ops/calculadora-imc/tree/fb043504c2f6eef89af53b9b4ccc53b010448b1c/src)
+
 ## 02 · Campos de altura e peso
 
 Adicionei ao [formulário](../src/index.html) os campos de altura em metros e peso em quilogramas. Cada rótulo usa `for` com o mesmo valor do `id` do campo. Assim, clicar no rótulo leva o cursor ao campo correspondente.
@@ -19,6 +23,10 @@ O peso aparecia na tela, mas estava fora do formulário. Agrupei os dois campos 
 
 No [CSS](../src/css/styles.css), defini a fonte Lato, zerei as margens e os espaçamentos internos e usei `border-box` para incluir bordas e preenchimento nas dimensões dos elementos.
 
+![Formulário com campos de altura em metros e peso em quilogramas](imagens/02-formulario.png)
+
+[Ver código desta etapa · 27cf3fe](https://github.com/sangaletti35-ops/calculadora-imc/tree/27cf3feeeea691a1eb9dd2c75f6a2955ce4eea11/src)
+
 ## 03 · Botões e área de resultado
 
 Adicionei os botões **Calcular IMC**, **Limpar** e **Voltar**. O botão Limpar usa `type="reset"` para restaurar os campos sem enviar o formulário.
@@ -26,5 +34,9 @@ Adicionei os botões **Calcular IMC**, **Limpar** e **Voltar**. O botão Limpar 
 Reservei dois elementos `<span>` para exibir o IMC e a categoria. Também preparei o cabeçalho da tabela de classificações.
 
 Durante o teste, o navegador exibiu parte do HTML como texto. A causa foi o espaço entre `<` e `p`. A abertura correta é `<p id="imc-result">`.
+
+![Calculadora com os botões Calcular IMC, Limpar e Voltar, área de resultado e cabeçalho da tabela](imagens/03-html-completo.png)
+
+[Ver código desta etapa · 26106fe](https://github.com/sangaletti35-ops/calculadora-imc/tree/26106fe4116f5d32335b43e0bd3334b30b53a32e/src)
 
 [Voltar ao projeto](../README.md)
