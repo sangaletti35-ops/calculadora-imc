@@ -63,4 +63,17 @@ No [CSS](../src/css/styles.css), defini a largura e a altura mínimas de `.conta
 
 ![Formulário de IMC dentro de um painel quadrado centralizado sobre o fundo azul-escuro](imagens/06-container.png)
 
+## 07 · Organização dos campos com Flexbox
+
+Apliquei `display: flex` e `flex-direction: column` a cada grupo `.form-control`. Os rótulos de altura e peso ficaram acima dos campos, que passaram a ocupar a largura disponível. A margem inferior de `1rem` separa os grupos.
+
+![Formulário com os rótulos de altura e peso acima dos campos de entrada](imagens/07-campos-formulario.png)
+
+**Ponto de revisão.** Nesta versão, o título ficou à esquerda. Ao comparar o [CSS](../src/css/styles.css) com o [HTML](../src/index.html), identifiquei dois seletores que ainda precisam de ajuste.
+
+| Seletor no CSS | Seletor correspondente ao HTML |
+| --- | --- |
+| `#calc-container h2` | `.container h1` |
+| `.form-input` | `.form-inputs` |
+
 [Voltar ao projeto](../README.md)
