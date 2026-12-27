@@ -76,4 +76,12 @@ Apliquei `display: flex` e `flex-direction: column` a cada grupo `.form-control`
 | `#calc-container h2` | `.container h1` |
 | `.form-input` | `.form-inputs` |
 
+## 08 · Estilização dos campos e botões
+
+Destaquei os rótulos de altura e peso em negrito e aumentei o espaço interno dos campos com `padding`. No [formulário](../src/index.html), troquei o texto do botão **Calcular IMC** por **Ver Resultado**.
+
+No [CSS](../src/css/styles.css), usei Flexbox para colocar **Ver Resultado** e **Limpar** lado a lado. Os botões dividem o espaço disponível em partes iguais, com `1rem` entre eles. Ao passar o cursor sobre um botão, a opacidade aumenta de 90% para 100%.
+
+![Formulário com campos brancos maiores e botões vermelhos Ver Resultado e Limpar lado a lado](imagens/08-formulario-botoes.png)
+
 [Voltar ao projeto](../README.md)

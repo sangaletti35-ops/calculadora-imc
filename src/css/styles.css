@@ -34,15 +34,57 @@ body {
     margin-bottom: 2rem;
 }
 
+/* Agrupa os campos de entrada de altura e peso */
 .form-input {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
 }
 
+/* Organiza individualmente cada rótulo (label) e campo de entrada (input) */
 .form-control {
     display: flex;
     flex-direction: column;
     flex: 1;
     margin-bottom: 1rem;
+}
+
+/* estilizando as labels */
+
+.form-control label {
+    font-weight: bold;
+    margin-bottom: 6px;
+    color: #ccc;
+
+}
+
+/* estilizando os campos de entrada */
+.form-control input {
+    padding: 1rem 0.5rem;
+
+}
+
+/* estilizando os botões de ação */
+.action-control {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 2rem;
+    gap: 1rem;
+}
+
+/* estilizando os botões */
+button {
+   text-transform: uppercase;
+   padding: 1rem 1.5rem;
+   background-color: #f44236;
+   border: none;
+   color: white;
+   cursor: pointer;
+   opacity: 0.9;
+   flex: 1;
+}
+
+/* dando estilo hover aos botões */
+button:hover {
+    opacity: 1;
 }
