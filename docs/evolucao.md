@@ -119,4 +119,14 @@ O [HTML](../src/index.html) contém o cabeçalho. O [CSS da tabela](../src/css/t
 
 A captura mostra a tabela visível durante o teste. Na tela inicial, a classe `hide` mantém a área de resultado oculta. A coluna “Obesidade” reproduz códigos didáticos da aula, sem significado clínico.
 
+## 11 · Transição entre telas e mensagem de resultado
+
+Ao selecionar **Ver resultado**, o JavaScript calcula o IMC e mostra o valor com uma casa decimal e a categoria correspondente. A função `showOrHideResults()` alterna a classe `hide` entre o formulário e o resultado sem recarregar a página.
+
+| Altura de 1,75 m e peso de 80 kg | IMC de 26,1 e categoria “Sobrepeso” |
+| --- | --- |
+| ![Formulário preenchido](imagens/11-formulario.png) | ![Mensagem de resultado e tabela de classificação](imagens/11-resultado.png) |
+
+**Voltar** mantém os valores e posiciona o cursor no campo de altura. **Limpar** apaga os dois campos. Se algum campo estiver vazio ou com valor zero, a calculadora exibe um aviso e mantém o formulário aberto.
+
 [Voltar ao projeto](../README.md)

@@ -2,7 +2,7 @@
 
 Projeto de estudo em HTML, CSS e JavaScript para calcular o índice de massa corporal a partir do peso e da altura.
 
-**Em desenvolvimento.** O JavaScript já gera a tabela de classificação a partir de uma lista de objetos. O cálculo do IMC e a alternância entre o formulário e o resultado ainda estão pendentes.
+**Em desenvolvimento.** A calculadora exibe o IMC, a categoria e a tabela de classificação. Use **Voltar** para ajustar os valores ou **Limpar** para começar de novo.
 
 Para executar, abra `src/index.html` no navegador.
 
