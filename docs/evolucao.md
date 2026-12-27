@@ -57,4 +57,10 @@ No [HTML](../src/index.html), apliquei a classe `hide` à área de resultado (`#
 
 ![Tela inicial da calculadora com os campos de altura e peso e os botões Calcular IMC e Limpar](imagens/05-formulario-inicial.png)
 
+## 06 · Estilização do contêiner da calculadora
+
+No [CSS](../src/css/styles.css), defini a largura e a altura mínimas de `.container` em `400px`. O fundo `#1d1e33` destaca a calculadora sobre o azul mais escuro da página. O `padding: 2rem` cria espaço entre as bordas do contêiner e o conteúdo.
+
+![Formulário de IMC dentro de um painel quadrado centralizado sobre o fundo azul-escuro](imagens/06-container.png)
+
 [Voltar ao projeto](../README.md)
