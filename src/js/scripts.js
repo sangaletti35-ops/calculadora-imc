@@ -165,12 +165,31 @@ imcForm.addEventListener("submit", (e) => {
         if(imc >= item.min && imc <= item.max) {
             info = item.info;
 
+
         }
     });
     if(!info) return;
     imcNumber.innerText = imc.replace(".", ",");
     imcInfo.innerText = info;
     showOrHideResults();
+    switch(info) {
+        case "Magreza":
+            imcInfo.style.color = "#96A3AB";
+            break;
+        case "Normal":
+            imcInfo.style.color = "#0CCE6B";
+
+            break;
+        case "Sobrepeso":
+            imcInfo.style.color = "#E2B036";
+            break;
+        case "Obesidade":
+            imcInfo.style.color = "#E05858";
+            break;
+        case "Obesidade grave":
+            imcInfo.style.color = "#B3261E";
+            break;
+    }
 });
 
 // Volta à calculadora mantendo os valores para facilitar ajustes.

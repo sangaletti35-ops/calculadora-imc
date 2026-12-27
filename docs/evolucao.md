@@ -129,4 +129,12 @@ Ao selecionar **Ver resultado**, o JavaScript calcula o IMC e mostra o valor com
 
 **Voltar** mantém os valores e posiciona o cursor no campo de altura. **Limpar** apaga os dois campos. Se algum campo estiver vazio ou com valor zero, a calculadora exibe um aviso e mantém o formulário aberto.
 
+## 12 · Cores por classificação
+
+O JavaScript usa `switch` para escolher a cor do nome da categoria a cada cálculo. Magreza aparece em cinza, Normal em verde, Sobrepeso em amarelo, Obesidade em vermelho e Obesidade grave em vermelho escuro.
+
+O CSS destaca o valor do IMC em negrito e ajusta o espaçamento entre a mensagem e a tabela.
+
+![Exemplo com IMC de 33,5 e a categoria Obesidade em vermelho](imagens/12-cores-classificacao.png)
+
 [Voltar ao projeto](../README.md)
