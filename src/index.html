@@ -9,6 +9,8 @@
     <link rel="stylesheet" href="css/styles.css">
     <!-- Estilos da imagem de fundo -->
     <link rel="stylesheet" href="css/background.css">
+    <!-- Estilos da tabela de classificação -->
+    <link rel="stylesheet" href="css/table.css">
     <!-- adicionando fontes do google fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,40 +20,44 @@
 </head>
 <body>
     <div class="container">
-        <h1>Calculadora IMC</h1>
-        <form id="imc-form">
-            <div class="form-inputs">
-                <div class="form-control">
-                    <!-- Pegando o input de altura do usuário -->
-                    <label for="height">Altura (m):</label>
-                    <input
-                        type="text"
-                        name="height"
-                        id="height"
-                        placeholder="Ex: 1.75"
-                    />
+        <!-- Div calculadora -->
+        <div id="calc-container">
+            <h1>Calculadora IMC</h1>
+            <form id="imc-form">
+                <div class="form-inputs">
+                    <div class="form-control">
+                        <!-- Pegando o input de altura do usuário -->
+                        <label for="height">Altura (m):</label>
+                        <input
+                            type="text"
+                            name="height"
+                            id="height"
+                            placeholder="Ex: 1.75"
+                        />
+                    </div>
+                    <div class="form-control">
+                        <!-- Pegando o input do peso do usuário -->
+                        <label for="weight">Peso (kg):</label>
+                        <input
+                            type="text"
+                            name="weight"
+                            id="weight"
+                            placeholder="Ex: 70,5"
+                        />
+                    </div>
+                    <!-- Ações do formulário -->
+                    <div class="action-control">
+                        <button type="submit" id="calc-btn">Ver Resultado</button>
+                        <button type="reset" id="clear-btn">Limpar</button>
+                    </div>
                 </div>
-                <div class="form-control">
-                    <!-- Pegando o input do peso do usuário -->
-                    <label for="weight">Peso (kg):</label>
-                    <input
-                        type="text"
-                        name="weight"
-                        id="weight"
-                        placeholder="Ex: 70,5"
-                    />
-                </div>
-                <!-- Ações do formulário -->
-                <div class="action-control">
-                    <button type="submit" id="calc-btn">Ver Resultado</button>
-                    <button type="reset" id="clear-btn">Limpar</button>
-                </div>
-            </div>
-        </form>
+            </form>
+        </div>
+        <!-- Div tabela -->
         <div id ="result-container" class="hide">
             <!-- Resultado e classificação do IMC -->
-            <p id="imc-result">Seu IMC é: <span></span></p>
-            <p id="imc-category">Sua categoria é: <span></span></p>
+            <p id="imc-result">Seu IMC é: <span ></span></p>
+            <p id="imc-category">Sua categoria é: <span ></span></p>
             <h3>Confira as classificações:</h3>
             <div class="imc-table">
                 <div class="table-header">
@@ -59,6 +65,7 @@
                     <h4>Classificação</h4>
                     <h4>Obesidade</h4>
                 </div>
+                <!-- A função createTable cria as linhas da tabela. -->
             </div>
             <!-- Botão de retorno -->
             <button type="button" id="back-btn">Voltar</button>

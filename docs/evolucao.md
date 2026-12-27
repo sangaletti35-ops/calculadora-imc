@@ -103,4 +103,20 @@ Mantive `background-size: cover` e usei `background-position: center top`. Nessa
 
 ![Calculadora entre os atletas com o fundo alinhado ao topo e os rostos visíveis](imagens/09-top.png)
 
+## 10 · Tabela de classificação gerada com JavaScript
+
+Organizei as cinco faixas da aula em um array de objetos chamado `data`. Cada objeto reúne os limites da faixa e os três valores exibidos na tabela.
+
+Ao carregar a página, o [JavaScript](../src/js/scripts.js) localiza o contêiner `.imc-table` com `querySelector` e chama `createTable(data)`. A função monta a tabela em três passos.
+
+1. Percorre os objetos com `forEach`.
+2. Para cada objeto, cria uma linha e três parágrafos com `createElement`. Preenche cada coluna com `innerText`.
+3. Usa `appendChild` para inserir os parágrafos na linha e a linha na tabela.
+
+O [HTML](../src/index.html) contém o cabeçalho. O [CSS da tabela](../src/css/table.css) alinha as colunas com Flexbox. No teste com o Edge, o JavaScript gerou cinco linhas com três valores em cada uma.
+
+![Teste com o formulário e as cinco linhas geradas pelo JavaScript](imagens/10-tabela-javascript.png)
+
+A captura mostra a tabela visível durante o teste. Na tela inicial, a classe `hide` mantém a área de resultado oculta. A coluna “Obesidade” reproduz códigos didáticos da aula, sem significado clínico.
+
 [Voltar ao projeto](../README.md)

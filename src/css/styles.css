@@ -1,3 +1,5 @@
+/* estilos gerais na calculadora de IMC */
+
 * {
     margin: 0;
     padding: 0;
@@ -87,4 +89,8 @@ button {
 /* dando estilo hover aos botões */
 button:hover {
     opacity: 1;
+}
+
+#clear-btn {
+    background-color: #444;
 }
