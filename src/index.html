@@ -3,12 +3,44 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- add title -->
     <title>Calculadora IMC</title>
+    <!-- !adicionando o arquivo css -->
     <link rel="stylesheet" href="css/styles.css">
-
+    <!-- adicionando fontes do google fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap" rel="stylesheet">
+    <!-- !adicionando o arquivo js -->
     <script src="js/scripts.js" defer></script>
 </head>
 <body>
-    <h1> teste </h1>
+    <div class="container">
+        <h1>Calculadora IMC</h1>
+        <form id="imc-form">
+            <div class="form-inputs">
+                <div class="form-control">
+                    <!-- Pegando o input de altura do usuário -->
+                    <label for="height">Altura (m):</label>
+                    <input
+                        type="text"
+                        name="height"
+                        id="height"
+                        placeholder="Ex: 1.75"
+                    />
+                </div>
+                <div class="form-control">
+                    <!-- Pegando o input do peso do usuário -->
+                    <label for="weight">Peso (kg):</label>
+                    <input
+                        type="text"
+                        name="weight"
+                        id="weight"
+                        placeholder="Ex: 70,5"
+                    />
+                </div>
+            </div>
+        </form>
+    </div>
 </body>
 </html>

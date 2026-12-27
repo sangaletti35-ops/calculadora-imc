@@ -11,4 +11,12 @@ Criei a página HTML e conectei os arquivos de estilo e de script. Antes de mont
 
 O atributo `defer` permite baixar o script enquanto o navegador lê o HTML e executá-lo depois que a página foi analisada.
 
+## 02 · Campos de altura e peso
+
+Adicionei ao [formulário](../src/index.html) os campos de altura em metros e peso em quilogramas. Cada rótulo usa `for` com o mesmo valor do `id` do campo. Assim, clicar no rótulo leva o cursor ao campo correspondente.
+
+O peso aparecia na tela, mas estava fora do formulário. Agrupei os dois campos em `form-inputs`, cada um em sua própria `div` com a classe `form-control`.
+
+No [CSS](../src/css/styles.css), defini a fonte Lato, zerei as margens e os espaçamentos internos e usei `border-box` para incluir bordas e preenchimento nas dimensões dos elementos.
+
 [Voltar ao projeto](../README.md)
