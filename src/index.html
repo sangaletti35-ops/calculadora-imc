@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -39,8 +39,28 @@
                         placeholder="Ex: 70,5"
                     />
                 </div>
+                <!-- Ações do formulário -->
+                <div class="action-control">
+                    <button type="submit" id="calc-btn">Calcular IMC</button>
+                    <button type="reset" id="clear-btn">Limpar</button>
+                </div>
             </div>
         </form>
+        <div class="result-container">
+            <!-- Resultado e classificação do IMC -->
+            <p id="imc-result">Seu IMC é: <span></span></p>
+            <p id="imc-category">Sua categoria é: <span></span></p>
+            <h3>Confira as classificações:</h3>
+            <div class="imc-table">
+                <div class="table-header">
+                    <h4>IMC</h4>
+                    <h4>Classificação</h4>
+                    <h4>Obesidade</h4>
+                </div>
+            </div>
+            <!-- Botão de retorno -->
+            <button type="button" id="back-btn">Voltar</button>
+        </div>
     </div>
 </body>
 </html>

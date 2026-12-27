@@ -19,4 +19,12 @@ O peso aparecia na tela, mas estava fora do formulário. Agrupei os dois campos 
 
 No [CSS](../src/css/styles.css), defini a fonte Lato, zerei as margens e os espaçamentos internos e usei `border-box` para incluir bordas e preenchimento nas dimensões dos elementos.
 
+## 03 · Botões e área de resultado
+
+Adicionei os botões **Calcular IMC**, **Limpar** e **Voltar**. O botão Limpar usa `type="reset"` para restaurar os campos sem enviar o formulário.
+
+Reservei dois elementos `<span>` para exibir o IMC e a categoria. Também preparei o cabeçalho da tabela de classificações.
+
+Durante o teste, o navegador exibiu parte do HTML como texto. A causa foi o espaço entre `<` e `p`. A abertura correta é `<p id="imc-result">`.
+
 [Voltar ao projeto](../README.md)
