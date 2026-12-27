@@ -14,3 +14,8 @@ body {
     min-height: 100vh;
     color: white;
 }
+
+/* adicionando hide para deixar visível somente a calculadora para o usuário digitar os valores */
+.hide {
+    display: none !important;
+}

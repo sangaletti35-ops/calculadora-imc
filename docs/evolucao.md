@@ -49,4 +49,12 @@ No primeiro teste, o texto ficou quase invisível. O navegador ignorou `color: w
 | --- | --- |
 | ![Texto escuro sobre fundo azul-escuro](imagens/04-antes.png) | ![Calculadora centralizada com texto branco sobre fundo azul-escuro](imagens/04-estilizacao.png) |
 
+## 05 · Exibição inicial do formulário
+
+Ao abrir a página, o usuário vê os campos de altura e peso e os botões **Calcular IMC** e **Limpar**.
+
+No [HTML](../src/index.html), apliquei a classe `hide` à área de resultado (`#result-container`). No [CSS](../src/css/styles.css), a regra `display: none !important` oculta essa área e libera o espaço que ela ocupava. Assim, o formulário fica centralizado.
+
+![Tela inicial da calculadora com os campos de altura e peso e os botões Calcular IMC e Limpar](imagens/05-formulario-inicial.png)
+
 [Voltar ao projeto](../README.md)
