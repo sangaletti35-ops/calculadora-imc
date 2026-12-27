@@ -84,4 +84,23 @@ No [CSS](../src/css/styles.css), usei Flexbox para colocar **Ver Resultado** e *
 
 ![Formulário com campos brancos maiores e botões vermelhos Ver Resultado e Limpar lado a lado](imagens/08-formulario-botoes.png)
 
+## 09 · Imagem de fundo e enquadramento
+
+Escolhi uma imagem gerada por IA com os atletas nas laterais para deixar o centro livre para o formulário. Separei os estilos de fundo em [background.css](../src/css/background.css) e carreguei esse arquivo no HTML depois de `styles.css`.
+
+O navegador resolve o caminho `../imagens/background.png` a partir da pasta do CSS. O trecho `../` volta de `src/css` para `src`, onde fica a pasta `imagens`.
+
+### Testes na mesma janela de 1365 × 643 pixels
+
+| `contain` com `center` | `cover` com `center` |
+| --- | --- |
+| ![Atletas de corpo inteiro com faixas nas laterais](imagens/09-contain.png) | ![Fundo preenchido com corte na parte superior da cabeça do atleta](imagens/09-center.png) |
+| A imagem inteira coube na janela, mas sobraram faixas laterais. | A imagem preencheu a janela, mas o corte atingiu os rostos. |
+
+### Escolha final
+
+Mantive `background-size: cover` e usei `background-position: center top`. Nessa janela, o corte passou para a parte inferior da imagem e os rostos ficaram visíveis.
+
+![Calculadora entre os atletas com o fundo alinhado ao topo e os rostos visíveis](imagens/09-top.png)
+
 [Voltar ao projeto](../README.md)

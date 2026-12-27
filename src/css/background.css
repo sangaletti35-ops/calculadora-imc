@@ -1,0 +1,16 @@
+/* Estilizando o fundo da página */
+body {
+
+    /* Define a imagem de fundo */
+    background-image: url("../imagens/background.png");
+
+    /* Impede a repetição da imagem */
+    background-repeat: no-repeat;
+
+    /* Ajusta a imagem para cobrir toda a tela */
+    background-size: cover;
+
+    /* Centraliza horizontalmente e prioriza o topo */
+    background-position: center top;
+
+}
