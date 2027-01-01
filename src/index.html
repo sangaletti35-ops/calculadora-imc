@@ -2,50 +2,65 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
+    <!-- 1. A largura da página acompanha a do aparelho em pixels CSS.
+         Assim, em uma tela de 390px, o navegador já aplica a regra de até 500px. -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- add title -->
     <title>Calculadora IMC</title>
-    <!-- !adicionando o arquivo css. Estilo geral da calculadora -->
+
+    <!-- 2. O mesmo HTML atende às duas versões. Primeiro vêm os estilos
+         compartilhados pelo formulário, pelo fundo e pela tabela. -->
     <link rel="stylesheet" href="css/styles.css">
-    <!-- Estilos da imagem de fundo -->
     <link rel="stylesheet" href="css/background.css">
-    <!-- Estilos da tabela de classificação -->
     <link rel="stylesheet" href="css/table.css">
-    <!-- adicionando fontes do google fonts -->
+    <!-- Com a mesma especificidade, a regra que vem depois prevalece.
+         Por isso, mobile.css pode trocar a largura mínima de .container. -->
+    <link rel="stylesheet" href="css/mobile.css">
+
+    <!-- A fonte Lato é usada no formulário e na tela de resultado. -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap" rel="stylesheet">
-    <!-- !adicionando o arquivo js -->
+    <!-- 3. Com defer, o navegador baixa o script enquanto lê o HTML e só o
+         executa quando os campos e botões já podem ser encontrados por querySelector. -->
     <script src="js/scripts.js" defer></script>
 </head>
 <body>
     <div class="container">
-        <!-- Div calculadora -->
+        <!-- 4. O formulário aparece primeiro. Depois do cálculo, o JavaScript
+             alterna a classe hide entre calc-container e result-container. -->
         <div id="calc-container">
             <h1>Calculadora IMC</h1>
             <form id="imc-form">
                 <div class="form-inputs">
                     <div class="form-control">
-                        <!-- Pegando o input de altura do usuário -->
+                        <!-- O atributo for aponta para o id do campo. Tocar no rótulo
+                             "Altura (m)" coloca o cursor no campo correspondente. -->
                         <label for="height">Altura (m):</label>
+                        <!-- Nos dois campos, type="text" permite digitar vírgula.
+                             inputmode="decimal" sugere o teclado com separador decimal.
+                             A função valiDigits trata o texto digitado ou colado. -->
                         <input
                             type="text"
+                            inputmode="decimal"
                             name="height"
                             id="height"
                             placeholder="Ex: 1,75"
                         />
                     </div>
                     <div class="form-control">
-                        <!-- Pegando o input do peso do usuário -->
+                        <!-- Os exemplos em placeholder são dicas. O campo continua
+                             vazio até que o usuário informe um valor. -->
                         <label for="weight">Peso (kg):</label>
                         <input
                             type="text"
+                            inputmode="decimal"
                             name="weight"
                             id="weight"
                             placeholder="Ex: 70,5"
                         />
                     </div>
-                    <!-- Ações do formulário -->
+                    <!-- Ver Resultado envia o formulário, assim como pressionar Enter.
+                         Limpar apaga os dois campos. O CSS muda a posição dos botões. -->
                     <div class="action-control">
                         <button type="submit" id="calc-btn">Ver Resultado</button>
                         <button type="reset" id="clear-btn">Limpar</button>
@@ -53,9 +68,9 @@
                 </div>
             </form>
         </div>
-        <!-- Div tabela -->
+        <!-- 5. O resultado começa oculto. A classe hide está em styles.css. -->
         <div id ="result-container" class="hide">
-            <!-- Resultado e classificação do IMC -->
+            <!-- O JavaScript preenche somente os spans, preservando os textos fixos. -->
             <p id="imc-result">Seu IMC é: <span ></span></p>
             <p id="imc-category">Sua categoria é: <span ></span></p>
             <h3>Confira as classificações:</h3>
@@ -65,9 +80,10 @@
                     <h4>Classificação</h4>
                     <h4>Obesidade</h4>
                 </div>
-                <!-- A função createTable cria as linhas da tabela. -->
+                <!-- createTable(data) acrescenta uma linha por faixa de IMC.
+                     Cada linha segue a mesma ordem das três colunas do cabeçalho. -->
             </div>
-            <!-- Botão de retorno -->
+            <!-- Voltar reabre o formulário com os valores anteriores para revisão. -->
             <button type="button" id="back-btn">Voltar</button>
         </div>
     </div>

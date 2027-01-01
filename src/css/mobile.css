@@ -1,0 +1,165 @@
+/*
+ * 1. Quando a versão para celular entra em ação?
+ * O navegador verifica a largura disponível para a página, independentemente
+ * do aparelho. A condição inclui 500px. A partir de 501px, este bloco fica inativo.
+ * Para conferir, alterne entre essas duas larguras e observe os botões.
+ */
+@media screen and (max-width: 500px) {
+    /* 2. O body já usa Flexbox em styles.css. Como a direção padrão é uma linha,
+       align-items controla o eixo vertical. stretch estica o painel nesse eixo. */
+    body {
+        background-image: none;
+        /* 100dvh acompanha a altura visível quando a barra do navegador muda.
+           Usar uma altura mínima permite rolar a página se a tabela for mais alta. */
+        min-height: 100dvh;
+        align-items: stretch;
+    }
+
+    /* 3. Como o painel cabe em uma tela de 320px? */
+    .container {
+        /* Só width: 100% ainda respeitaria o mínimo de 400px de styles.css.
+           Com min-width: 0, o painel pode encolher até a largura disponível. */
+        min-width: 0;
+        width: 100%;
+        /* 1.5rem em cima e embaixo, 6% de cada lado. O border-box de styles.css
+           inclui esse espaço interno nos 100% da largura do painel. */
+        padding: 1.5rem 6%;
+        /* Aqui o próprio painel organiza os filhos em coluna. O eixo principal
+           passa a ser vertical e justify-content centraliza a tela visível. */
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    /* 4. O título cresce com a largura da tela, dentro de dois limites. */
+    #calc-container h1 {
+        /* clamp(mínimo, valor desejado, máximo). Em 360px, 9vw equivale a 32,4px.
+           Os limites em rem acompanham o tamanho da fonte do elemento html. */
+        font-size: clamp(1.75rem, 9vw, 2.25rem);
+        margin-bottom: 2rem;
+    }
+
+    /* ::after cria a faixa decorativa depois do título. content vazio gera o
+       pseudoelemento e display: block coloca a faixa em uma linha própria. */
+    #calc-container h1::after {
+        content: "";
+        display: block;
+        width: 4rem;
+        height: 4px;
+        margin-top: 0.65rem;
+        background-color: #f44236;
+    }
+
+    /* 5. Cada grupo reúne um rótulo e seu campo. A distância entre grupos
+       é maior que a distância entre o rótulo e o campo ao qual ele pertence. */
+    .form-control {
+        margin-bottom: 1.5rem;
+    }
+
+    .form-control label {
+        color: #e4e5f1;
+        margin-bottom: 0.5rem;
+    }
+
+    .form-control input {
+        width: 100%;
+        /* Com quatro valores, a ordem é topo, direita, base e esquerda.
+           Os 3rem à esquerda reservam espaço para o ícone antes do texto. */
+        padding: 1rem 1rem 1rem 3rem;
+        font-size: 1rem;
+        color: white;
+        /* O ícone aparece uma vez, a 1rem da esquerda e centralizado na vertical. */
+        background: #303149 no-repeat 1rem center;
+        border: 1px solid #50516b;
+        border-radius: 6px;
+    }
+
+    /* Os IDs vêm do HTML. O caminho ../ parte da pasta css e volta para src. */
+    #height {
+        background-image: url("../imagens/regua.svg");
+    }
+
+    #weight {
+        background-image: url("../imagens/balanca.svg");
+    }
+
+    /* ::placeholder estiliza o exemplo exibido enquanto o campo está vazio. */
+    .form-control input::placeholder {
+        color: #babbd0;
+    }
+
+    /* :focus destaca o campo selecionado. O contorno fica fora da borda
+       e mantém os demais elementos no mesmo lugar. */
+    .form-control input:focus {
+        outline: 2px solid #ff847b;
+        outline-offset: 2px;
+    }
+
+    /* 6. .action-control já usa display: flex em styles.css.
+       Trocar a direção para column empilha os botões. gap separa os dois. */
+    .action-control {
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+
+    button {
+        /* Na versão para computador, flex: 1 divide a largura entre os botões.
+           Em coluna, flex: none mantém a altura definida pelo texto e pelo padding. */
+        flex: none;
+        font-size: 1rem;
+        font-weight: bold;
+        text-transform: none;
+        border-radius: 6px;
+        background-color: #cf352c;
+        opacity: 1;
+    }
+
+    /* A borda diferencia a ação secundária de limpar da ação de calcular. */
+    #clear-btn {
+        background-color: transparent;
+        border: 1px solid #666881;
+    }
+
+    /* :active dá retorno visual enquanto o botão está pressionado. */
+    button:active {
+        opacity: 0.8;
+    }
+
+    /* 7. O resultado destaca o número e a categoria antes da tabela. */
+    #imc-result {
+        font-size: 1.75rem;
+    }
+
+    /* O switch de scripts.js usa var() para consultar estas duas cores.
+       Quando a regra @media fica inativa, o navegador usa as cores de reserva
+       indicadas no próprio switch. Isso também funciona ao girar a tela. */
+    #imc-category span {
+        --cor-obesidade: #ff9a7b;
+        --cor-obesidade-grave: #ff655f;
+        font-weight: bold;
+    }
+
+    .imc-table {
+        font-size: 0.875rem;
+        margin-bottom: 1rem;
+    }
+
+    /* 8. O cabeçalho vem do HTML e as linhas vêm de createTable() no JavaScript.
+       Aplicar a mesma grade aos dois mantém cada valor sob o título correto. */
+    .table-header,
+    .table-data {
+        display: grid;
+        /* A terceira coluna reserva 5rem. A unidade fr divide o espaço restante.
+           A primeira recebe 1,2 partes e a segunda recebe 1 parte, respeitando
+           o mínimo de 6rem para a palavra "Classificação". */
+        grid-template-columns: 1.2fr minmax(6rem, 1fr) 5rem;
+        align-items: center;
+        gap: 0.25rem;
+        min-height: 2.75rem;
+        margin-bottom: 0;
+        padding: 0.5rem 0;
+        border-color: #40415b;
+        /* Se o texto ocupar duas linhas, o navegador tenta equilibrar o tamanho delas. */
+        text-wrap: balance;
+    }
+}

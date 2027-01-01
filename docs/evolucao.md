@@ -137,4 +137,15 @@ O CSS destaca o valor do IMC em negrito e ajusta o espaçamento entre a mensagem
 
 ![Exemplo com IMC de 33,5 e a categoria Obesidade em vermelho](imagens/12-cores-classificacao.png)
 
+## 13 · Versão para celular
+
+O painel tinha largura mínima de 400 px. Em telas menores, parte da calculadora ficava fora da tela.
+
+1. Criei o [mobile.css](../src/css/mobile.css) e usei `@media` para aplicar os ajustes em telas de até 500 px de largura.
+2. Retirei a largura mínima de 400 px, fiz o painel ocupar toda a tela e removi a imagem de fundo.
+3. Adicionei ícones aos campos e usei Flexbox para colocar um botão abaixo do outro.
+4. Configurei os campos para sugerir o teclado decimal e ajustei o [JavaScript](../src/js/scripts.js) para aceitar tanto `1,75` quanto `1.75`.
+5. Usei CSS Grid para manter as três colunas da tabela alinhadas.
+6. Testei o cálculo no navegador e comparei as telas de 500 px e 501 px para conferir a mudança de layout.
+
 [Voltar ao projeto](../README.md)
