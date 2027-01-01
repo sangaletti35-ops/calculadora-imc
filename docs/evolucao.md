@@ -148,4 +148,10 @@ O painel tinha largura mínima de 400 px. Em telas menores, parte da calculadora
 5. Usei CSS Grid para manter as três colunas da tabela alinhadas.
 6. Testei o cálculo no navegador e comparei as telas de 500 px e 501 px para conferir a mudança de layout.
 
+### Formulário e resultado em uma tela de 390 × 844 px
+
+| Altura de 1,75 m e peso de 80 kg | IMC de 26,1 e categoria “Sobrepeso” |
+| :---: | :---: |
+| ![Formulário no celular com ícones nos campos e botões empilhados](imagens/13-celular-formulario.png) | ![Resultado no celular com a categoria em amarelo e a tabela em três colunas](imagens/13-celular-resultado.png) |
+
 [Voltar ao projeto](../README.md)
