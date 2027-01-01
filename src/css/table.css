@@ -75,3 +75,11 @@
 .high{
     color: #db1912;
 }
+
+/* Destaca a linha correspondente ao IMC calculado */
+.table-data.destaque {
+    background-color: rgba(226, 176, 54, 0.20);
+    color: #E2B036;
+    font-weight: bold;
+    border-radius: 5px;
+}

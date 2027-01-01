@@ -15,6 +15,8 @@ body {
     align-items: center;
     min-height: 100vh;
     color: white;
+    flex-direction: column;
+    gap: 1.5rem;
 }
 
 /* adicionando hide para deixar visível somente a calculadora para o usuário digitar os valores */
@@ -93,4 +95,109 @@ button:hover {
 
 #clear-btn {
     background-color: #444;
+}
+
+/* Estilizando o título principal */
+.titulo {
+    text-align: center;
+    font-size: clamp(1.75rem, 4vw, 3rem);
+    font-weight: 900;
+}
+
+/* Destacando somente a palavra IMC */
+.titulo span {
+    color: #ff6257;
+}
+
+/* O tamanho do subtítulo varia entre 16 e 18px na configuração padrão. */
+.subtitulo {
+    margin-top: 0.5rem;
+    padding: 0 1rem;
+    text-align: center;
+    font-family: "Segoe UI", system-ui, sans-serif;
+    font-size: clamp(1rem, 1.4vw, 1.125rem);
+    line-height: 1.5;
+    color: #e1e6f0;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* O span herda a fonte do subtítulo e mantém "em poucos segundos" junto. */
+.subtitulo span {
+    display: inline-block;
+    font-family: inherit;
+    font-weight: 600;
+    font-style: italic;
+    color: #ff8b80;
+}
+
+/*estilizando a formula do imc na seção de perguntas e respostas*/
+.perguntas strong {
+    color: #ff6257;
+    font-size: 1.1rem;
+}
+
+/* Limita a largura da seção de perguntas */
+.perguntas {
+    width: min(100%, 400px);
+    padding: 0 1rem 1rem;
+}
+
+/* Indica que a pergunta é clicável */
+.perguntas summary {
+    cursor: pointer;
+    opacity: 0.8;
+    transition: 0.3s;
+}
+
+/* Destaca a pergunta ao passar o mouse */
+.perguntas summary:hover {
+    opacity: 1;
+    color: #ff6257;
+}
+
+
+/* Mantém uma margem ao visualizar a resposta */
+.perguntas details {
+    scroll-margin-block: 1rem;
+}
+
+/* Suaviza a rolagem da página */
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+}
+
+/* Contêiner das perguntas frequentes */
+.perguntas {
+    width: min(100%, 400px);
+    margin-inline: auto;
+    background-color: #1d1e33;
+    padding: 1.5rem;
+    border-radius: 8px;
+}
+
+/* Título das perguntas frequentes */
+.perguntas h2 {
+    text-align: center;
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+}
+
+/* Espaçamento entre as perguntas */
+.perguntas details {
+    padding: 0.8rem 0;
+    scroll-margin-block: 1rem;
+}
+
+/* Linha divisória entre as perguntas */
+.perguntas details + details {
+    border-top: 1px solid #444;
+}
+
+/* Estilizando as respostas */
+.perguntas p {
+    margin-top: 0.8rem;
+    line-height: 1.5;
+    color: #ccc;
 }

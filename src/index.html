@@ -25,11 +25,26 @@
     <script src="js/scripts.js" defer></script>
 </head>
 <body>
+
+    <!-- Título principal da página e subtitulos agrupados em header. O
+     span somente para destacar a sigla IMC-->
+    <!-- Cabeçalho da página -->
+<header>
+
+    <h1 class="titulo">
+        Calcule o seu <span>IMC</span>
+    </h1>
+
+    <p class="subtitulo">
+        Conheça o seu Índice de Massa Corporal <span>em poucos segundos</span>
+    </p>
+
+</header>
     <div class="container">
         <!-- 4. O formulário aparece primeiro. Depois do cálculo, o JavaScript
              alterna a classe hide entre calc-container e result-container. -->
         <div id="calc-container">
-            <h1>Calculadora IMC</h1>
+            <h2>Informe sua altura e seu peso</h2>
             <form id="imc-form">
                 <div class="form-inputs">
                     <div class="form-control">
@@ -83,8 +98,11 @@
                 <!-- createTable(data) acrescenta uma linha por faixa de IMC.
                      Cada linha segue a mesma ordem das três colunas do cabeçalho. -->
             </div>
-            <!-- Voltar reabre o formulário com os valores anteriores para revisão. -->
-            <button type="button" id="back-btn">Voltar</button>
+            <!-- A nova aba mantém o resultado disponível na aba da calculadora. -->
+            <a class="subtitulo" href="perguntas.html" target="_blank" rel="noopener">
+                Como interpretar meu resultado? <small>(nova aba)</small>
+            </a>
+            <button type="button" id="back-btn">Editar medidas</button>
         </div>
     </div>
 </body>

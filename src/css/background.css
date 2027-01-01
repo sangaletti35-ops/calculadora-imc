@@ -13,4 +13,6 @@ body {
     /* Centraliza horizontalmente e prioriza o topo */
     background-position: center top;
 
+    background-attachment: fixed;
+
 }

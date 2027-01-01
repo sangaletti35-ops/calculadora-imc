@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perguntas frequentes | Calculadora de IMC</title>
+
+    <!-- A página de perguntas reutiliza os estilos da calculadora. -->
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/background.css">
+    <link rel="stylesheet" href="css/mobile.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <h1 class="titulo">Entenda seu <span>IMC</span></h1>
+    </header>
+
+    <main class="perguntas">
+        <!-- O mesmo name agrupa as perguntas. open abre a primeira ao carregar a página. -->
+        <details name="imc" open>
+            <summary>Como interpretar meu resultado?</summary>
+            <p>
+                Procure a linha destacada na tabela. A primeira coluna mostra
+                a faixa em que seu IMC se encontra e a segunda indica a classificação.
+            </p>
+        </details>
+
+        <details name="imc">
+            <summary>O que é o IMC?</summary>
+            <p>
+                O Índice de Massa Corporal (IMC) é um indicador que relaciona
+                o peso de uma pessoa com sua altura.
+            </p>
+        </details>
+
+        <details name="imc">
+            <summary>Como o IMC é calculado?</summary>
+            <p>Divida o peso em quilos pela altura em metros ao quadrado.</p>
+            <p><strong>IMC = peso ÷ (altura × altura)</strong></p>
+            <p>Para 80 kg e 1,75 m, a conta é 80 ÷ (1,75 × 1,75) ≈ 26,1.</p>
+        </details>
+
+        <details name="imc">
+            <summary>O que significam os números da última coluna?</summary>
+            <p>
+                Os números de 0 a 3 são códigos do exercício de programação
+                que deu origem à calculadora. Eles não representam graus clínicos
+                de obesidade.
+            </p>
+        </details>
+
+        <details name="imc">
+            <summary>O IMC mostra a porcentagem de gordura?</summary>
+            <p>
+                Não. O cálculo usa apenas o peso e a altura. Duas pessoas com
+                o mesmo IMC podem ter quantidades diferentes de músculo e gordura.
+            </p>
+        </details>
+
+        <details name="imc">
+            <summary>Como digito minha altura em metros?</summary>
+            <p>
+                Se você mede 175 cm, digite <strong>1,75</strong> ou
+                <strong>1.75</strong>. A calculadora aceita vírgula e ponto.
+            </p>
+        </details>
+
+        <details name="imc">
+            <summary>Como corrijo uma medida sem digitar tudo de novo?</summary>
+            <p>
+                Volte à aba do resultado e escolha <strong>Editar medidas</strong>.
+                Altere o campo desejado e pressione <strong>Ver Resultado</strong>.
+            </p>
+        </details>
+    </main>
+
+    <!-- Este link também funciona para quem abriu perguntas.html diretamente. -->
+    <a class="subtitulo" href="index.html">Iniciar um novo cálculo</a>
+</body>
+</html>
